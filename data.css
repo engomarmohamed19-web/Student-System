@@ -1,0 +1,105 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+header {
+  background: #f8f8f8;
+  padding: 15px;
+  text-align: center;
+  border-bottom: 2px solid #eee;
+}
+
+h1 {
+  margin: 0;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+table th {
+  background: #f0f0f0;
+}
+
+table td {
+  background: #fff;
+}
+
+/* جعل الخلايا قابلة للتعديل */
+table td[contenteditable="true"] {
+  background: #f9f9f9;
+  cursor: text;
+}
+
+/* الحاوية للأزرار */
+.buttons {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+/* زر عام */
+button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* زر الرجوع */
+.back-btn {
+  background: #2196F3;
+  color: white;
+  height: 45px;
+  margin-top: 45px;
+}
+.back-btn:hover {
+  background: #1976D2;
+}
+
+/* مجموعة الأزرار اللي على اليمين */
+.right-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-right: 25px;
+}
+
+/* زر الحفظ */
+.save-btn {
+  background: #4CAF50;
+  color: white;
+}
+.save-btn:hover {
+  background: #388E3C;
+}
+
+/* زر Next */
+.next-btn {
+  background: #FF9800;
+  color: white;
+}
+.next-btn:hover {
+  background: #F57C00;
+}

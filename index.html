@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> Omar Mohamed</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header>
+    <h1 class="clinic-name">Welcome to Mr. Omar's lesson.</h1>
+    <img src="dr.jpg" alt="صورة الطبيب" class="doctor-img">
+  </header>
+
+  <!-- الفورم -->
+  <main>
+    <div class="form-container">
+      <h2>Student data</h2>
+      <form id="patient-form">
+        <div class="input-group">
+          <label>Name</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="input-group">
+          <label>Classroom</label>
+          <!-- هنا التغيير: بقى text بدل number -->
+          <input type="text" id="classroom" required>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+
+        <!-- زر الحفظ -->
+        <button type="button" id="save-patient">Save Student Data</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- زر Data أسفل يمين الصفحة -->
+  <a href="data.html" class="data-btn">Data</a>
+
+  <script>
+    const saveBtn = document.getElementById('save-patient');
+
+    saveBtn.addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const classroom = document.getElementById('classroom').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (name && classroom && phone) {
+        let patients = JSON.parse(localStorage.getItem('patients')) || [];
+        patients.push({ name, classroom, phone });
+        localStorage.setItem('patients', JSON.stringify(patients));
+
+        // مسح الفورم بعد الحفظ
+        document.getElementById('patient-form').reset();
+      }
+    });
+  </script>
+</body>
+</html>

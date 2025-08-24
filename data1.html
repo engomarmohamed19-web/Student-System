@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Omar Mohamed </title>
+  <link rel="stylesheet" href="data1.css">
+</head>
+<body>
+  <h2 style="text-align:center;">📒 Students Lessons Table</h2>
+
+  <table id="students-table">
+    <thead>
+      <tr>
+        <th>Student Name</th>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        <th>4</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- أزرار -->
+  <div class="buttons">
+    <a href="data.html" class="back-btn">back</a>
+    <a href="data2.html" class="archive-btn">📦 Archive</a>
+  </div>
+
+  <script>
+    let patients = JSON.parse(localStorage.getItem('patients')) || [];
+    let archivedStudents = JSON.parse(localStorage.getItem('archivedStudents')) || [];
+    const tableBody = document.querySelector("#students-table tbody");
+
+    // عرض الأسماء
+    patients.forEach((student, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${student.name}</td>
+        <td><input type="checkbox"></td>
+        <td><input type="checkbox"></td>
+        <td><input type="checkbox"></td>
+        <td><input type="checkbox"></td>
+        <td><button class="delete-btn">🗑️</button></td>
+      `;
+
+      // زر الحذف
+      const deleteBtn = row.querySelector(".delete-btn");
+      deleteBtn.addEventListener("click", () => {
+        // حساب عدد الحصص اللي حضرها
+        let attended = row.querySelectorAll("input[type=checkbox]:checked").length;
+
+        // حفظ الطالب في الأرشيف
+        archivedStudents.push({
+          name: student.name,
+          attended: attended
+        });
+        localStorage.setItem('archivedStudents', JSON.stringify(archivedStudents));
+
+        // مسح الطالب من الجدول والبيانات الأصلية
+        row.remove();
+        patients.splice(index, 1);
+        localStorage.setItem('patients', JSON.stringify(patients));
+      });
+
+      tableBody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

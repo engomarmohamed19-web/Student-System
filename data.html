@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Omar Mohamed </title>
+  <link rel="stylesheet" href="data.css">
+</head>
+<body>
+  <h2 style="text-align:center;">📋 Student's data </h2>
+  <table id="patients-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Classroom</th>
+        <th>Number</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- زرارين التحكم -->
+  <div class="buttons">
+    <button  onclick="window.location.href='index.html'" class="back-btn">Back</button>
+    
+    <div class="right-btns">
+      <button id="next-btn" class="next-btn">Next</button>
+      <button id="save-btn" class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <script>
+    // جلب البيانات من localStorage
+    let patients = JSON.parse(localStorage.getItem('patients')) || [];
+    const tableBody = document.querySelector("#patients-table tbody");
+
+    // عرض البيانات في الجدول
+    function renderTable() {
+      tableBody.innerHTML = "";
+      patients.forEach((patient, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td contenteditable="true" data-index="${index}" data-field="name">${patient.name}</td>
+          <td contenteditable="true" data-index="${index}" data-field="age">${patient.age}</td>
+          <td contenteditable="true" data-index="${index}" data-field="phone">${patient.phone}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    renderTable();
+
+    // تحديث البيانات عند التعديل المباشر
+    tableBody.addEventListener("input", (e) => {
+      const index = e.target.getAttribute("data-index");
+      const field = e.target.getAttribute("data-field");
+      patients[index][field] = e.target.innerText;
+    });
+
+    // زرار الحفظ
+    document.getElementById("save-btn").addEventListener("click", () => {
+      localStorage.setItem("patients", JSON.stringify(patients));
+    });
+
+    // زرار Next
+    document.getElementById("next-btn").addEventListener("click", () => {
+      window.location.href = "data1.html";
+    });
+  </script>
+</body>
+</html>
